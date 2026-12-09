@@ -1,15 +1,15 @@
 {% from "govuk/components/input/macro.njk" import govukInput %}
 {% from "govuk/components/button/macro.njk" import govukButton %}
 
-<div class="moj-search">
+<search class="moj-search">
     <form id="{{ params.id }}-form" class="probation-search__form" method="POST">
         <input type="hidden" name="_csrf" value="{{ params.results.csrfToken }}">
 
-        <div class="probation-search__input-container">
+        <div class="probation-search__input-container govuk-input__wrapper moj-search__input-wrapper">
             {{ govukInput({
                 attributes: params.attributes,
                 autocomplete: params.autocomplete,
-                classes: params.classes,
+                classes: "moj-search__input " + (params.classes if params.classes),
                 errorMessage: params.results.errorMessage,
                 hint: params.hint if params.hint else {
                     classes: 'moj-search__hint',
@@ -23,10 +23,11 @@
                 },
                 name: "probation-search-input",
                 type: params.type if params.type else "search",
-                value: params.results.query
+                value: params.results.query,
+                formGroup: {
+                  afterInput: { html: govukButton({ text: "Search", classes: "moj-search__button" }) }
+                }
             }) }}
-
-            {{ govukButton({ text: "Search", classes: "moj-search__button" }) }}
 
             <p id="{{ params.id }}-suggestions" class="probation-search__suggestions govuk-!-margin-top-1">
                 {% if params.results.suggestions | length %}
@@ -49,4 +50,4 @@
             </p>
         </div>
     </form>
-</div>
+</search>
