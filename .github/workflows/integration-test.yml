@@ -19,9 +19,6 @@ jobs:
           cache: npm
           node-version-file: component/.nvmrc
 
-      - name: Install npm 12
-        run: npm install -g npm@12
-
       - name: Package component
         working-directory: component
         run: |

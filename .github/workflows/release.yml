@@ -20,9 +20,6 @@ jobs:
           node-version-file: .nvmrc
           registry-url: https://registry.npmjs.org
 
-      - name: Install npm 12
-        run: npm install -g npm@12
-
       - name: Bump version
         run: jq ".version = \"$version\"" package.json > tmp && mv tmp package.json
         env:

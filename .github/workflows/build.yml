@@ -20,10 +20,6 @@ jobs:
           cache: npm
           node-version: ${{ matrix.node-version }}
 
-      - name: Install npm 12
-        if: matrix.node-version == '26.x'
-        run: npm install -g npm@12
-
       - name: Install dependencies
         run: npm run setup
 
