@@ -17,7 +17,7 @@ jobs:
         with:
           cache-dependency-path: component/package-lock.json
           cache: npm
-          node-version: 24
+          node-version-file: component/.nvmrc
 
       - name: Package component
         working-directory: component
